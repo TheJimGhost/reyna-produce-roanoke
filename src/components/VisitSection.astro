@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-linen" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="visitEyebrow">Location &amp; Hours</span>
+        <h2 class="section-title" data-i18n="visitTitle">Visit Us on Williamson Road</h2>
+        <p class="section-intro" data-i18n="visitIntro">
+          Convenient in-store shopping with accessible on-site parking right off Williamson Road in
+          Roanoke. Open 7 days a week.
+        </p>
+
+        <div class="visit-cards">
+          <div class="visit-info-card">
+            <h3 data-i18n="addressHeading">Market Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note" data-i18n="parkingNote">
+              Free wheelchair-accessible parking lot · Onsite shopping (no delivery) · Plus Code
+              82FW+57
+            </p>
+          </div>
+
+          <div class="visit-info-card">
+            <h3 data-i18n="phoneHeading">Call the Market</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-sub-note" data-i18n="paymentNote">
+              SNAP/EBT, Credit &amp; Debit Cards, NFC Mobile Payments accepted.
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3 data-i18n="hoursHeading">Hours of Operation</h3>
+            <span class="status-pill status-pill-light js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Open 7 Days</span>
+            </span>
+          </div>
+
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div class="hours-row" data-day={row.dayIndex}>
+                  <dt data-i18n={row.i18nKey}>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-terracotta"
+            data-i18n="getDirections"
+          >
+            Get Directions
+          </a>
+          <button type="button" class="btn btn-outline-dark js-open-inquiry" data-i18n="askMarket">
+            Ask the Market
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Reyna Produce location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-footer-card">
+          <Image
+            src={SHOP_IMAGES.roadsideSign}
+            alt="Reyna Produce, Elotes Reyna, and Taco Riendo roadside pole sign on Williamson Rd"
+            widths={[140, 240]}
+            sizes="68px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong data-i18n="mapCardTitle">
+              Look for the Red Reyna Produce, Elotes Reyna &amp; Taco Riendo Sign
+            </strong>
+            <p data-i18n="mapCardSub">
+              Easy pull-in parking directly off Williamson Rd with covered porch seating right out
+              front.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

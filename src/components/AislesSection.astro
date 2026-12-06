@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, MARKET_AISLES } from "../data/business";
+---
+
+<section class="section section-linen" id="aisles">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow" data-i18n="aislesEyebrow">Inside the Market</span>
+        <h2 class="section-title" data-i18n="aislesTitle">Explore Our Market Aisles</h2>
+        <p class="section-intro" data-i18n="aislesIntro">
+          Stocked fresh every day at honest neighborhood prices—whether you are cooking an authentic
+          Mexican family dinner or picking up ripe tropical fruit on Williamson Road.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter Market Aisles">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          role="tab"
+          aria-selected="true"
+          data-aisle-filter="all"
+          data-i18n="tabAll"
+        >
+          All Aisles
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-aisle-filter="produce"
+          data-i18n="tabProduce"
+        >
+          Fresh Produce
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-aisle-filter="chiles"
+          data-i18n="tabChiles"
+        >
+          Chiles &amp; Herbs
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-aisle-filter="pantry"
+          data-i18n="tabPantry"
+        >
+          Pantry &amp; Bakery
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-aisle-filter="taqueria"
+          data-i18n="tabTaqueria"
+        >
+          Taquería
+        </button>
+      </div>
+    </div>
+
+    <div class="aisles-grid" id="aisles-grid">
+      {
+        MARKET_AISLES.map((aisle) => (
+          <article class="aisle-card reveal" data-category={aisle.category}>
+            <div class="aisle-media">
+              <Image
+                src={aisle.image}
+                alt={aisle.imageAlt}
+                widths={[400, 640]}
+                sizes="(max-width: 680px) 100vw, (max-width: 1060px) 50vw, 33vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+              <span class="aisle-tag" data-i18n={aisle.tagKey}>
+                {aisle.tagDefault}
+              </span>
+            </div>
+
+            <div class="aisle-body">
+              <h3 data-i18n={aisle.titleKey}>{aisle.titleDefault}</h3>
+              <p data-i18n={aisle.descKey}>{aisle.descDefault}</p>
+              <div class="aisle-highlights" data-i18n={aisle.highlightsKey}>
+                {aisle.highlightsDefault}
+              </div>
+              <button
+                type="button"
+                class="aisle-link-btn js-open-inquiry"
+                data-dept={aisle.deptValue}
+                data-i18n="askAisleBtn"
+              >
+                Check Today’s Availability →
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="market-callout-banner reveal">
+      <div>
+        <h3 data-i18n="calloutTitle">
+          Looking for a specific seasonal fruit, chile, or bulk ingredient?
+        </h3>
+        <p data-i18n="calloutSub">
+          Call our friendly bilingual staff at {BUSINESS.phoneDisplay} or send a quick text inquiry
+          before stopping by {BUSINESS.street}.
+        </p>
+      </div>
+      <div class="visit-cta-row">
+        <button type="button" class="btn btn-gold js-open-inquiry" data-i18n="askMarket">
+          Ask the Market
+        </button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light">
+          {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

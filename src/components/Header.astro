@@ -1,0 +1,95 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label={`${BUSINESS.name} — Home`}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="15" stroke="#E2A628" stroke-width="1.8" />
+          <path d="M18 7C25 10 28 18 23 26C19.5 31 12.5 29.5 11.2 24C9.8 18.5 12.6 10.6 18 7Z" fill="#D24D2C" />
+          <path d="M18 7C18 16 17.2 22 14 28.5" stroke="#F8F5EC" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub" data-i18n="brandSub">Frutas y Verduras · Williamson Rd</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#aisles" data-i18n="navAisles">Market Aisles</a>
+      <a href="#taqueria" data-i18n="navTaqueria">Taquería</a>
+      <a href="#our-market" data-i18n="navStory">Our Market</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="#reviews" data-i18n="navReviews">Reviews</a>
+      <a href="#visit" data-i18n="navVisit">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+
+      <button type="button" class="btn btn-terracotta header-cta js-open-inquiry" data-i18n="askMarket">
+        Ask the Market
+      </button>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <span class="brand-name">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile Menu Links">
+      <a href="#aisles" data-close-drawer data-i18n="navAisles">Market Aisles</a>
+      <a href="#taqueria" data-close-drawer data-i18n="navTaqueria">Taquería</a>
+      <a href="#our-market" data-close-drawer data-i18n="navStory">Our Market</a>
+      <a href="#gallery" data-close-drawer data-i18n="navGallery">Gallery</a>
+      <a href="#reviews" data-close-drawer data-i18n="navReviews">Reviews</a>
+      <a href="#visit" data-close-drawer data-i18n="navVisit">Visit</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-terracotta js-open-inquiry" data-i18n="askMarket">
+        Ask the Market
+      </button>
+      <a href={BUSINESS.phoneHref} class="btn btn-orchard">
+        {BUSINESS.phoneDisplay}
+      </a>
+      <a
+        href={BUSINESS.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-dark"
+        data-i18n="getDirections"
+      >
+        Get Directions
+      </a>
+    </div>
+  </div>
+</div>

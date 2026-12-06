@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-orchard" id="taqueria">
+  <div class="container taqueria-grid">
+    <div class="reveal">
+      <span class="eyebrow eyebrow-gold" data-i18n="taqEyebrow">In-Store &amp; Patio Spotlight</span>
+      <h2 class="section-title section-title-light" data-i18n="taqTitle">
+        Shop Fresh Inside. Eat Hot Outside at Taco Riendo &amp; Elotes Reyna.
+      </h2>
+      <p class="section-intro section-intro-light" data-i18n="taqLead">
+        A trip to Reyna Produce is a full Roanoke food experience. Step out onto our covered wooden
+        porch right alongside the market to order freshly made tacos and sopes from the attached
+        Taco Riendo Taqueria trailer, or grab a sweet treat and street-style corn from Elotes Reyna.
+      </p>
+
+      <div class="taqueria-pill-row">
+        <span class="taqueria-pill" data-i18n="taqPill1">Attached Taco Riendo Trailer</span>
+        <span class="taqueria-pill" data-i18n="taqPill2">Authentic Tacos &amp; Sopes</span>
+        <span class="taqueria-pill" data-i18n="taqPill3">Elotes Reyna &amp; Desserts</span>
+        <span class="taqueria-pill" data-i18n="taqPill4">Covered Porch Booth Seating</span>
+      </div>
+
+      <div class="taqueria-cards">
+        <div class="taqueria-mini">
+          <h3 data-i18n="taqCard1Title">Taco Riendo Taqueria</h3>
+          <p data-i18n="taqCard1Desc">
+            Co-located right at Reyna Produce (Floor 1 &amp; attached red food trailer), loved by
+            regulars for generous tacos and crisp, hot sopes.
+          </p>
+        </div>
+        <div class="taqueria-mini">
+          <h3 data-i18n="taqCard2Title">Pan Dulce &amp; Elotes</h3>
+          <p data-i18n="taqCard2Desc">
+            Pair your market run with fresh Mexican pan dulce from our glass bakery cases inside
+            and elotes or desserts right outside.
+          </p>
+        </div>
+      </div>
+
+      <div class="visit-cta-row">
+        <a
+          href={BUSINESS.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+          data-i18n="taqCta"
+        >
+          Directions to 5324 Williamson Rd
+        </a>
+        <button
+          type="button"
+          class="btn btn-outline-light js-open-inquiry"
+          data-dept="Taco Riendo & Elotes Reyna"
+          data-i18n="askMarket"
+        >
+          Ask the Market
+        </button>
+      </div>
+    </div>
+
+    <div class="taqueria-collage reveal">
+      <div class="collage-main">
+        <Image
+          src={SHOP_IMAGES.roadsideSign}
+          alt="Roadside sign reading Reyna Produce Frutas Y Verduras, Elotes Reyna, and Taco Riendo"
+          widths={[400, 680]}
+          sizes="(max-width: 1060px) 100vw, 28vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+      </div>
+      <div class="collage-stack">
+        <div class="collage-stack-item">
+          <Image
+            src={SHOP_IMAGES.exteriorStorefront}
+            alt="Covered wooden porch booth seating alongside the red Taco Riendo trailer at Reyna Produce"
+            widths={[360, 560]}
+            sizes="(max-width: 1060px) 100vw, 22vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+        <div class="collage-stack-item">
+          <Image
+            src={SHOP_IMAGES.panaderiaBakeryCase}
+            alt="Glass panadería display cases filled with fresh Mexican pan dulce inside Reyna Produce"
+            widths={[360, 560]}
+            sizes="(max-width: 1060px) 100vw, 22vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-title">{BUSINESS.name}</div>
+        <p data-i18n="footerDesc">
+          Family-operated produce market and authentic Latin grocery in Roanoke, VA. Fresh seasonal
+          fruits and vegetables, bulk dried chiles, self-serve beans &amp; tamarind, pan dulce, and
+          attached Taco Riendo Taqueria.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="footerQuickLinks">Market Guide</h3>
+        <ul class="footer-links">
+          <li><a href="#aisles" data-i18n="navAisles">Market Aisles</a></li>
+          <li><a href="#taqueria" data-i18n="navTaqueria">Taquería</a></li>
+          <li><a href="#our-market" data-i18n="navStory">Our Market</a></li>
+          <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
+          <li><a href="#reviews" data-i18n="navReviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="footerContact">Visit &amp; Contact</h3>
+        <ul class="footer-links">
+          <li>{BUSINESS.fullAddress}</li>
+          <li><a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a></li>
+          <li>Plus Code: {BUSINESS.plusCode}</li>
+          <li>
+            <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer" data-i18n="getDirections">
+              Get Directions
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        &copy; <span id="copyright-year">2026</span> {BUSINESS.name} · Roanoke, Virginia
+      </span>
+      <span>SNAP / EBT · English &amp; Español · Latino-Owned Small Business</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick Market Actions">
+  <a href={BUSINESS.phoneHref} class="btn btn-orchard" data-i18n="stickyCall">Call</a>
+  <a
+    href={BUSINESS.directionsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-outline-dark"
+    data-i18n="stickyMap"
+  >
+    Directions
+  </a>
+  <button type="button" class="btn btn-terracotta js-open-inquiry" data-i18n="stickyAsk">
+    Ask Market
+  </button>
+</div>

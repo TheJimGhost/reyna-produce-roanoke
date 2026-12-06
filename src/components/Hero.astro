@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-top-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Open 7 Days</span>
+        </span>
+        <span class="hero-welcome" data-i18n="heroWelcome">
+          Bienvenidos · Roanoke’s Family-Operated Latin Produce Market
+        </span>
+      </div>
+
+      <h1 class="hero-title" data-i18n-html="heroTitle">
+        Fresh Seasonal Produce.<br /><em>Authentic Latin Roots.</em>
+      </h1>
+
+      <p class="hero-lead" data-i18n="heroLead">
+        Crisp seasonal fruits and vegetables, 4 varieties of cactus tuna, fresh green nopales,
+        bulk dried chiles, a self-serve bean &amp; tamarind station, pan dulce, and hot tacos right
+        outside at Taco Riendo.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#aisles" class="btn btn-terracotta" data-i18n="exploreAisles">
+          Explore Market Aisles
+        </a>
+        <a
+          href={BUSINESS.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light"
+          data-i18n="getDirections"
+        >
+          Get Directions
+        </a>
+      </div>
+
+      <div class="hero-address-bar">
+        <a href="#visit" data-i18n="heroDirectionsLink">{BUSINESS.fullAddress}</a>
+        <span aria-hidden="true">·</span>
+        <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-frame">
+        <Image
+          src={SHOP_IMAGES.exteriorStorefront}
+          alt="Reyna Produce storefront at 5324 Williamson Rd in Roanoke, VA with covered wooden porch seating and red Taco Riendo food trailer"
+          widths={[560, 880, 1280]}
+          sizes="(max-width: 1060px) 100vw, 48vw"
+          format="webp"
+          quality={86}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="hero-badge-top" data-i18n="heroTopBadge">SNAP / EBT · Cards · Tap-to-Pay</span>
+      </div>
+
+      <div class="hero-rating-card" aria-label={`Rated ${BUSINESS.rating} out of 5 across ${BUSINESS.reviewCount} Google reviews`}>
+        <span class="hero-rating-score">{BUSINESS.rating}</span>
+        <div>
+          <div class="hero-rating-stars" aria-hidden="true">★★★★★</div>
+          <div class="hero-rating-meta" data-i18n="heroRatingMeta">170 Verified Google Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proof-strip">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <span class="proof-kicker" data-i18n="proof1Key">Roanoke Favorite</span>
+        <span class="proof-val" data-i18n="proof1Val">4.7★ Rating · 170 Google Reviews</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-kicker" data-i18n="proof2Key">Specialty Harvest</span>
+        <span class="proof-val" data-i18n="proof2Val">4 Varieties of Tuna, Nopales &amp; Fresh Eggs</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-kicker" data-i18n="proof3Key">On-Site Taquería</span>
+        <span class="proof-val" data-i18n="proof3Val">Taco Riendo Tacos &amp; Sopes · Elotes Reyna</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-kicker" data-i18n="proof4Key">Welcoming Shopping</span>
+        <span class="proof-val" data-i18n="proof4Val">Bilingual Staff · SNAP/EBT &amp; Cards</span>
+      </div>
+    </div>
+  </div>
+</section>

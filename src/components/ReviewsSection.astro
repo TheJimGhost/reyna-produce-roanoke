@@ -1,0 +1,70 @@
+---
+import { BUSINESS, REVIEWS } from "../data/business";
+---
+
+<section class="section section-warm" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-orchard" data-i18n="revEyebrow">Verified Google Reviews</span>
+      <h2 class="section-title" data-i18n="revTitle">Loved by 170+ Roanoke Shoppers</h2>
+    </div>
+
+    <div class="reviews-summary-bar reveal">
+      <div class="rating-big">
+        <span class="rating-number">{BUSINESS.rating}</span>
+        <span class="rating-stars-lg" aria-label="4.7 out of 5 stars">★★★★★</span>
+        <span class="rating-count" data-i18n="revCountMeta">
+          Based on {BUSINESS.reviewCount} Google Reviews
+        </span>
+      </div>
+
+      <div class="rating-bars" aria-label="Google star breakdown">
+        {
+          BUSINESS.ratingBreakdown.map((row) => (
+            <div class="rating-bar-row">
+              <span>{row.stars} ★</span>
+              <div class="rating-track">
+                <div class="rating-fill" style={`width: ${row.pct}%`} />
+              </div>
+              <span>{row.count}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div>
+        <a
+          href={BUSINESS.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-orchard"
+          data-i18n="readAllReviews"
+        >
+          Read All Reviews on Google Maps →
+        </a>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEWS.map((rev) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                {"★".repeat(rev.rating)}
+              </span>
+              <span class="review-badge" data-i18n={rev.badgeKey}>
+                {rev.badgeDefault}
+              </span>
+            </div>
+            <p class="review-text">“{rev.text}”</p>
+            <div class="review-author">
+              <strong>{rev.author}</strong>
+              <span data-i18n="revVerified">Google Review</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

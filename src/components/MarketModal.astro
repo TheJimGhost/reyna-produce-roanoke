@@ -1,0 +1,83 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<div
+  class="modal"
+  id="market-modal"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="market-modal-title"
+>
+  <div class="overlay-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+
+    <div id="inquiry-form-view">
+      <span class="eyebrow" data-i18n="modalEyebrow">Reyna Produce · 5324 Williamson Rd</span>
+      <h2 id="market-modal-title" data-i18n="modalTitle">Ask About Today’s Produce</h2>
+      <p class="modal-sub" data-i18n="modalSub">
+        Looking for fresh nopales, cactus tuna, bulk dried chiles, or tortillas? Send a quick
+        pre-filled text or call us directly at {BUSINESS.phoneDisplay}.
+      </p>
+
+      <form class="form-grid" id="market-inquiry-form" novalidate>
+        <div class="form-field">
+          <label for="inq-dept" data-i18n="lblDept">Market Department</label>
+          <select id="inq-dept" name="dept">
+            <option value="Fresh Produce">Fresh Produce (Tuna, Nopales, Fruit, Eggs)</option>
+            <option value="Chili Peppers & Herbs">Chili Peppers, Herbs &amp; Spices</option>
+            <option value="Latin Pantry & Groceries">Latin Pantry &amp; Groceries</option>
+            <option value="Bulk Beans & Tamarind Station">Self-Serve Bean &amp; Tamarind Station</option>
+            <option value="Panadería & Bakery">Panadería &amp; Fresh Tortillas</option>
+            <option value="Taco Riendo & Elotes Reyna">Taco Riendo &amp; Elotes Reyna</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="inq-item" data-i18n="lblItem">What are you looking for?</label>
+          <textarea
+            id="inq-item"
+            name="item"
+            rows="3"
+            placeholder="e.g., Fresh nopales, 4 varieties of tuna, pan dulce, dried guajillo chiles..."
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="inq-name" data-i18n="lblName">Your Name</label>
+          <input id="inq-name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <p class="form-error" id="inquiry-error" role="alert"></p>
+
+        <button type="submit" class="btn btn-terracotta" data-i18n="prepareInquiry">
+          Prepare Market Message
+        </button>
+      </form>
+    </div>
+
+    <div id="inquiry-confirm-view" hidden>
+      <span class="eyebrow eyebrow-orchard" data-i18n="modalEyebrow">Reyna Produce · 5324 Williamson Rd</span>
+      <h2 data-i18n="confirmTitle">Message Ready to Send</h2>
+      <p class="modal-sub" data-i18n="confirmSub">
+        Tap below to send your pre-filled text to Reyna Produce, or call our team directly.
+      </p>
+
+      <div class="confirm-box" id="inquiry-confirm-summary"></div>
+
+      <div class="confirm-actions">
+        <a id="inquiry-sms-btn" href={BUSINESS.phoneHref} class="btn btn-terracotta" data-i18n="sendSms">
+          Text {BUSINESS.phoneDisplay}
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-orchard" data-i18n="callDirect">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+        <button type="button" class="btn btn-outline-dark" id="inquiry-reset-btn" data-i18n="editInquiry">
+          Edit Message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

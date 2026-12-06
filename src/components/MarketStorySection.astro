@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { SHOP_IMAGES, VERIFIED_AMENITIES } from "../data/business";
+---
+
+<section class="section section-warm" id="our-market">
+  <div class="container story-grid">
+    <div class="reveal">
+      <div class="story-media-pair">
+        <div class="story-photo-lg">
+          <Image
+            src={SHOP_IMAGES.interiorProducePinatas}
+            alt="Wooden produce shelves stocked with onions, sweet potatoes, citrus, and colorful piñatas overhead"
+            widths={[420, 680]}
+            sizes="(max-width: 1060px) 100vw, 28vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+        <div class="story-photo-sm">
+          <Image
+            src={SHOP_IMAGES.freshNopales}
+            alt="Fresh whole green nopales cactus paddles and bagged chopped nopales at Reyna Produce"
+            widths={[320, 520]}
+            sizes="(max-width: 1060px) 100vw, 20vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <blockquote class="story-quote-card">
+        <p data-i18n="storyQuote">
+          “Fresh produce, clean place, I really recommend this place, Don Clemente is a very
+          respectful person and so are all of his employees.”
+        </p>
+        <span data-i18n="storyQuoteAuthor">— Alma Rosas · Verified Google Review</span>
+      </blockquote>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow eyebrow-orchard" data-i18n="storyEyebrow">
+        Family-Operated Hospitality
+      </span>
+      <h2 class="section-title" data-i18n="storyTitle">
+        Clean Aisles, Fair Prices &amp; Friendly Bilingual Help
+      </h2>
+      <p class="story-lead" data-i18n="storyLead1">
+        Led with respect by Don Clemente and his warm, welcoming team, Reyna Produce has earned the
+        trust of Roanoke families for years. Shoppers consistently highlight our clean wooden
+        produce bins, low everyday prices, and hard-to-find specialties like four varieties of
+        cactus tuna.
+      </p>
+      <p class="story-lead" data-i18n="storyLead2">
+        First time cooking with nopales or dried Mexican chiles? Don’t speak Spanish? Our staff is
+        always happy to greet you with a smile, explain ingredients in English or Español, and help
+        you pick the ripest produce.
+      </p>
+
+      <div class="amenities-grid">
+        {
+          VERIFIED_AMENITIES.map((item) => (
+            <div class="amenity-chip">
+              <span class="amenity-check" aria-hidden="true">✓</span>
+              <span data-i18n={item.key}>{item.label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <a href="#visit" class="btn btn-orchard" data-i18n="navVisit">Visit</a>
+    </div>
+  </div>
+</section>
